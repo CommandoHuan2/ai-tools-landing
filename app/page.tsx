@@ -2,10 +2,26 @@
 
 import { useState } from 'react'
 
+interface PricingItem {
+  name: string
+  price: string
+  period: string
+  type: string
+  features: string[]
+  badge?: string
+}
+
+interface PricingData {
+  coding: PricingItem[]
+  ai: PricingItem[]
+  creative: PricingItem[]
+  storage: PricingItem[]
+}
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState('all')
 
-  const pricingData = {
+  const pricingData: PricingData = {
     coding: [
       { name: 'Cursor Pro', price: '230k', period: '1 tháng', type: 'chính chủ', features: ['AI code completion', 'Chat với codebase', 'Unlimited suggestions'] },
       { name: 'Cursor Pro+', price: '680k', period: '1 tháng', type: 'chính chủ', features: ['Tất cả tính năng Pro', 'Priority support', 'Advanced models'] },
